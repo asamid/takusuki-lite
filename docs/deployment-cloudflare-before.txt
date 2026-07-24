@@ -1,0 +1,58 @@
+Takusuki Lite / Cloudflare Tunnel 変更前状態
+記録日時: 2026-07-24 12:01 UTC
+
+ホスト:
+- user: asami
+- hostname: ubuntu
+- OS: Ubuntu 24.04.1 LTS, kernel 6.8.0-136-generic, VMware
+- Git: 作業ディレクトリはGitリポジトリではない
+
+アプリ:
+- directory: /home/asami/Documents/Codex/2026-07-23/takusuki-com-web-web-api-web/takusuki-lite
+- container: takusuki-lite-web-1
+- state: running, healthy
+- bind: 127.0.0.1:3000 -> container 3000
+- user: 10001
+- root filesystem: read-only
+- restart policy: unless-stopped
+- local /healthz: {"status":"ok"}
+- .env: owner asami:asami, mode 600
+- PUBLIC_BASE_URL/MISSKEY_ORIGIN/PORT/TRUST_PROXY: 本番値を確認
+- SESSION_SECRET: 値は非表示。サンプル値だったため要ローテーション
+
+cloudflared:
+- binary: /usr/local/bin/cloudflared
+- version: 2026.7.3
+- service: cloudflared.service, enabled, active
+- service mode: remote-managed token-file
+- token file: /etc/cloudflared/token, owner nobody:nogroup, mode 600（値は未読・非表示）
+- tunnel UUID: 85a9ce81-6a27-4170-a067-d79fa9651d7e
+- remote ingress version 1:
+  lite.takusuki.net -> http://127.0.0.1:3000
+  catch-all -> http_status:404
+- QUIC connections: 4本登録済み
+- local cert.pem/config.yml/credentials JSON: なし
+- cloudflared CLI tunnel list: cert.pemがないため利用不可
+
+DNS（公開resolver 1.1.1.1）:
+- zone: takusuki.net
+- authoritative NS: gordon.ns.cloudflare.com, jean.ns.cloudflare.com
+- lite.takusuki.net A: Cloudflare edge 172.67.172.197, 104.21.30.110
+- lite.takusuki.net AAAA: Cloudflare edge 2606:4700:3030::ac43:acc5, 2606:4700:3031::6815:1e6e
+- CNAME: proxyによりflattened/非表示
+- 旧origin IPv6 2400:4051:b900:7400:20c:29ff:fef1:938f は直接返っていない
+- MX/TXT/CAA/NS: lite.takusuki.net完全一致では公開回答なし
+
+認証・変更権限:
+- remote-managed Tunnel tokenはsystemdで利用可能
+- cert.pem/API tokenは確認できず、CLI/APIによるTunnel一覧・DNSレコード一覧は不可
+- remote ingressとDNS routeは既にCloudflare側で構成済み
+
+変更前ロールバック方針:
+1. アプリ変更時は現在のsource/.envをbackupしてから再buildする。
+2. 障害時はscripts/rollback.shで旧Docker imageへ戻す。
+3. Tunnelは既存remote-managed設定を変更・削除しない。
+4. DNSはこの作業で変更しない限り復元操作を行わない。
+5. .envはbackupからmode 600で復元する。
+
+シークレット値、API token、Tunnel token、SESSION_SECRETは記録していない。

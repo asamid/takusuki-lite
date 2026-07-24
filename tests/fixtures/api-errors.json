@@ -1,0 +1,6 @@
+{
+  "generic": {"error":{"message":"Internal error","code":"INTERNAL_ERROR","id":"00000000-0000-0000-0000-000000000000"}},
+  "rateLimit": {"error":{"message":"Rate limit exceeded","code":"RATE_LIMIT_EXCEEDED","id":"00000000-0000-0000-0000-000000000001"}},
+  "timelineDisabled": {"error":{"message":"Local timeline is disabled","code":"LTL_DISABLED","id":"45a6eb02-7695-4393-b023-dd3be9aaaefd"}},
+  "notFound": {"error":{"message":"No such note","code":"NO_SUCH_NOTE","id":"00000000-0000-0000-0000-000000000002"}}
+}

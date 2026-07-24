@@ -1,0 +1,30 @@
+{
+  "name": "takusuki-lite",
+  "version": "2026.7.0",
+  "description": "A dependency-free, SSR-first lightweight web client for Misskey.",
+  "private": false,
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "dev": "node --watch src/server.mjs",
+    "start": "node src/server.mjs",
+    "build": "node scripts/build.mjs",
+    "lint": "node --check src/server.mjs && node --check src/render.mjs && node --check src/misskey.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "test": "NODE_ENV=test node --test tests/*.test.mjs",
+    "test:component": "NODE_ENV=test node --test tests/component.test.mjs",
+    "test:e2e": "node --test e2e/*.test.mjs",
+    "test:all": "npm run lint && npm run typecheck && npm test && npm run test:e2e",
+    "check:size": "node scripts/check-size.mjs",
+    "audit": "npm audit --omit=dev --audit-level=high"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asamid/takusuki-lite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asamid/takusuki-lite/issues"
+  },
+  "homepage": "https://github.com/asamid/takusuki-lite#readme"
+}

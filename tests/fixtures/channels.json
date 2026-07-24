@@ -1,0 +1,21 @@
+[
+  {
+    "id": "ch123456789",
+    "createdAt": "2026-07-20T00:00:00.000Z",
+    "lastNotedAt": "2026-07-23T12:00:00.000Z",
+    "name": "TRPG :party:",
+    "description": "説明 :party:",
+    "userId": "u123456789",
+    "bannerUrl": "https://misskey.example.com/files/channel.webp",
+    "bannerId": "file123456",
+    "pinnedNoteIds": [],
+    "color": "#176b43",
+    "isArchived": false,
+    "usersCount": 12,
+    "notesCount": 34,
+    "isSensitive": false,
+    "allowRenoteToExternal": true,
+    "isFollowing": true,
+    "isFavorited": true
+  }
+]
