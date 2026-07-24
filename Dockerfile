@@ -15,7 +15,10 @@ LABEL org.opencontainers.image.title="Takusuki Lite" \
       org.opencontainers.image.licenses="MIT"
 ENV NODE_ENV=production PORT=3000 HOST=0.0.0.0
 WORKDIR /app
-RUN addgroup -S app && adduser -S -G app -u 10001 app
+RUN addgroup -S app \
+    && adduser -S -G app -u 10001 app \
+    && rm -rf /usr/local/lib/node_modules/npm \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=build --chown=app:app /app/dist/ ./
 USER 10001
 EXPOSE 3000
