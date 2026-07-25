@@ -25,7 +25,26 @@ curl -fsSI --max-time 10 "${public_base_url}/" | head -n 12 || true
 echo "== Misskey API =="
 curl -fsS --max-time 10 -H 'Content-Type: application/json' -H "User-Agent: ${user_agent:-TakusukiLite/2026.7.1}" -d '{}' "${misskey_origin}/api/meta" | head -c 160
 echo
-curl -fsSI --max-time 10 "${misskey_origin}/streaming" | head -n 5 || true
+node -e "
+const url = new URL(process.argv[1]);
+url.protocol = 'wss:';
+url.pathname = '/streaming';
+const socket = new WebSocket(url);
+const timer = setTimeout(() => {
+  console.error('ERROR: WebSocket timeout');
+  process.exit(2);
+}, 5000);
+socket.addEventListener('open', () => {
+  clearTimeout(timer);
+  console.log('OK: WebSocket streaming');
+  socket.close();
+});
+socket.addEventListener('error', () => {
+  clearTimeout(timer);
+  console.error('ERROR: WebSocket connection failed');
+  process.exit(1);
+});
+" "$misskey_origin"
 echo "== Resources =="
 df -h .
 free -h
