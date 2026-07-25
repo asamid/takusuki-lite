@@ -1,16 +1,37 @@
 # パフォーマンス
 
-2026-07-24のproduction assets測定:
+2026-07-25のv2026.7.1 production assets測定:
 
-- 初期client JS: 1,186 bytes raw / 549 bytes gzip（目標50 KiB以下）
-- CSS: 6,167 bytes raw / 2,082 bytes gzip
+- 初期client JS: 1,595 bytes raw / 707 bytes gzip（目標50 KiB以下）
+- CSS: 11,444 bytes raw / 3,313 bytes gzip
+- UI SVG sprite: 2,238 bytes raw（immutable cache、必要時1回）
 - Webフォント、tracker、polyfill: 0
 - hydration/runtime framework: 0
 - 1ページ既定15件、最大30件。無限スクロールなし。
 
 SSR HTMLはAPI内容で変動するが、15件とthumbnail利用を標準にし100 KiBを目標とする。画像非表示・超軽量・クリックまで読まないモードを提供する。アニメーションと自動更新は標準で無効。
 
-Lighthouse実ブラウザ測定は、この環境にChromium/Lighthouseがないため未取得。CIまたはステージングでPerformance 90 / Accessibility 95 / Best Practices 95 / SEO 90を閾値として記録する。静的テストでlandmark、skip link、遅延画像、CSPを確認済み。
+### v2026.7.0からの差分
+
+| 資産 | v2026.7.0 gzip | v2026.7.1 gzip | 差分 |
+|---|---:|---:|---:|
+| JavaScript | 549 bytes | 707 bytes | +158 bytes |
+| CSS | 2,082 bytes | 3,313 bytes | +1,231 bytes |
+
+CSS/JSは機能追加により削減ではなく合計1,389 bytes増加した。Bottom Navigation、Sidebar、3テーマ、タップ領域、現在地表示を追加したうえで、合計は4,020 bytes gzipである。フレームワーク、Webフォント、JavaScript animationは追加していない。SVG pathは各ノートへ埋め込まず、immutableな1ファイルへ集約した。
+
+### Lighthouse 12.8.2
+
+Chromium 140、mobile simulation、`/timeline/local`、Nodeへ直接接続して実測。通常表示は実タイムラインの外部画像とAPI応答による振れを考慮して3回測定した。
+
+| 表示 | Performance | Accessibility | Best Practices | SEO | LCP | CLS |
+|---|---:|---:|---:|---:|---:|---:|
+| 通常・中央値 | **95** | **100** | **100** | **100** | 1.5秒 | 0〜0.005 |
+| 通常・範囲 | 89〜100 | 100 | 100 | 100 | 1.1〜2.6秒 | 0〜0.005 |
+| 画像非表示 | **100** | **100** | **100** | **100** | 1.4秒 | 0 |
+| 本番Cloudflare経由 | **97** | **100** | **100** | **100** | 2.0秒 | 0 |
+
+通常表示の変動は投稿内の外部画像取得に依存する。画像非表示では全カテゴリ100となった。本番値は2026-07-25に`https://lite.takusuki.net/timeline/local`を測定し、FCP/LCP 2.0秒、TBT 10ms、CLS 0だった。Node直結測定ではtext compressionが無効だが、本番構成ではCloudflareが圧縮する。静的・HTTPテストでもlandmark、skip link、48px以上の操作領域、遅延画像、CSP、manifestを確認した。
 
 ## Misskey標準Webクライアントとの実測比較
 
@@ -29,3 +50,14 @@ Takusuki LiteのHTMLには既に15件のノート本文が含まれ、JavaScript
 カスタム絵文字はノート/ユーザー/reaction内辞書を優先し、ノートごとの`emojis` API要求は行わない。takusuki.comが個別辞書を省略する場合と、辞書を持たないチャンネル文字列は全体一覧で補完する。全体一覧はサーバー側1時間TTL、最大5000件、同時要求統合、障害時stale/shortcode fallback。絵文字画像もlazy/async。チャンネルは既定15件、最大30件とuntilIdページング。
 
 MFM拡張後もクライアントJavaScriptは増えていない。解析と安全なHTML生成はSSR側で行い、CSS増加はgzip約0.6 KiBに留めた。アニメーション系MFMは静的表示とし、CPU/GPUの継続負荷を発生させない。
+
+## v2026.7.1 UIの負荷対策
+
+- 320〜767pxはBottom Navigation、768px以上はSidebar。切替はCSS media queryのみ。
+- ノート本文・ナビゲーション・投稿フォームはSSRし、hydrationなし。
+- 操作SVGは同一originのsprite 1件へ統合し、1年immutable cache。
+- 画像、アバター、絵文字は`loading="lazy"`、`decoding="async"`と寸法を維持。
+- Timelineの既定15件、最大30件、ページ送り方式を維持。
+- 自動更新、無限スクロール、MutationObserver、JavaScript animationはなし。
+
+実ブラウザで320 / 375 / 390 / 430 / 768 / 1024 / 1920pxを検証した。全幅で15件を描画し、Console errorなし、横スクロールなし。最小操作領域はモバイル67px、デスクトップ48px。保存したダークテーマは再読込後に`color-scheme: dark`と背景色`rgb(16, 21, 18)`が適用された。

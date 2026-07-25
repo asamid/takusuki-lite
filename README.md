@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/asamid/takusuki-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/asamid/takusuki-lite/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v2026.7.0-blue.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-v2026.7.1-blue.svg)](CHANGELOG.md)
 
 ## 概要
 
@@ -22,13 +22,19 @@ Misskeyおよび各インスタンス運営とは独立したOSSです。
 - カスタム絵文字、リアクション、安全な軽量MFM
 - MiAuthとHttpOnly Cookieを使うBFF。Misskey tokenはサーバーメモリ内だけに保持
 - 画像非表示、省データ、超軽量、手動ページ送り
+- 320px基準のBottom Navigation、768px以上の固定Sidebar
+- ライト・ダーク・OS設定追従テーマ
 - CSP、CSRF、SSRF対策、API allowlist、timeout、応答サイズ制限
 
-初期JavaScriptは549 bytes gzipです。Misskey標準クライアントとの測定条件と結果は[パフォーマンス記録](docs/performance.md)を参照してください。
+初期JavaScriptは707 bytes gzipです。UI frameworkやhydrationはありません。Misskey標準クライアントとの測定条件と結果は[パフォーマンス記録](docs/performance.md)を参照してください。
 
 ## スクリーンショット
 
 ![Takusuki Liteのタイムライン画面](docs/screenshots/timeline.svg)
+
+スマートフォンのダークモード:
+
+![Takusuki Liteのモバイル・ダークモード](docs/screenshots/mobile-dark.svg)
 
 ## 必要環境
 
@@ -86,11 +92,11 @@ docker compose down
 | `COOKIE_DOMAIN` | 必要な場合だけCookie domain | 空 |
 | `TRUST_PROXY` | 信頼できるproxyの転送元IPを使用 | `false` |
 | `REQUEST_TIMEOUT` | API/HTTP timeout、ミリ秒 | `15000` |
-| `USER_AGENT` | Misskey APIへ送るUser-Agent | `TakusukiLite/2026.7.0` |
+| `USER_AGENT` | Misskey APIへ送るUser-Agent | `TakusukiLite/2026.7.1` |
 | `LOG_LEVEL` | `debug/info/warn/error` | `info` |
 | `APP_NAME` | 表示名 | `Takusuki Lite` |
 | `BIND_ADDRESS` | Dockerがhost側で公開するアドレス | `127.0.0.1` |
-| `IMAGE_TAG` | Docker image tag | `2026.7.0` |
+| `IMAGE_TAG` | Docker image tag | `2026.7.1` |
 
 `MEDIA_HOSTS`にはMisskeyが返す実際の画像hostだけを設定してください。任意hostを広く許可しないでください。
 

@@ -1,32 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
-  <title id="title">Takusuki Lite timeline</title>
-  <desc id="desc">緑色のアクセントを使った軽量タイムライン画面</desc>
-  <rect width="960" height="560" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Takusuki Lite v2026.7.1 timeline</title>
+  <desc id="desc">左サイドバーと高密度なタイムラインを備えた緑色の軽量UI</desc>
+  <rect width="960" height="600" fill="#fff"/>
   <g font-family="system-ui,sans-serif" fill="#17211b">
-    <text x="55" y="55" font-size="25" font-weight="700">Takusuki Lite</text>
-    <g fill="#176b43" font-size="16">
-      <text x="540" y="52">ローカル</text><text x="615" y="52">グローバル</text>
-      <text x="710" y="52">検索</text><text x="765" y="52">表示設定</text><text x="845" y="52">ログイン</text>
+    <g transform="translate(80 0)">
+      <line x1="210" x2="210" y2="600" stroke="#d6dfd9"/>
+      <circle cx="30" cy="38" r="18" fill="#176b43"/><text x="24" y="45" fill="#fff" font-size="19" font-weight="700">T</text>
+      <text x="58" y="45" font-size="20" font-weight="700">Takusuki Lite</text>
+      <g font-size="16">
+        <text x="22" y="100">⌂　ホーム</text><text x="22" y="150">◎　ローカル</text>
+        <text x="22" y="200">◉　グローバル</text><text x="22" y="250">♢　通知</text>
+        <text x="22" y="300">⌕　検索</text><text x="22" y="350">♙　プロフィール</text>
+      </g>
     </g>
-    <line x1="45" x2="915" y1="75" y2="75" stroke="#cbd5ce"/>
-    <text x="55" y="125" font-size="30" font-weight="700">ローカルタイムライン</text>
-    <text x="55" y="160" fill="#176b43">更新</text>
-    <g transform="translate(55 185)">
-      <rect width="850" height="145" rx="7" fill="#f7faf8" stroke="#cbd5ce"/>
-      <circle cx="38" cy="37" r="22" fill="#176b43"/>
-      <text x="72" y="35" font-size="18" font-weight="700">Alice :party:</text>
-      <text x="72" y="58" font-size="14" fill="#5c6861">@alice · 2026-07-24 15:00 · public</text>
-      <text x="28" y="100" font-size="18">軽量なSSRタイムラインです 🎉</text>
-      <text x="28" y="128" font-size="14" fill="#5c6861">返信 2 · Renote 1 · 👍 4</text>
+    <g transform="translate(290)">
+      <text x="24" y="42" font-size="22" font-weight="700">ローカルタイムライン</text>
+      <line x1="0" x2="590" y1="62" y2="62" stroke="#d6dfd9"/>
+      <g transform="translate(0 63)">
+        <circle cx="35" cy="34" r="21" fill="#176b43"/>
+        <text x="70" y="28" font-size="16" font-weight="700">Alice 🎲</text>
+        <text x="151" y="28" font-size="13" fill="#5e6b63">@alice · 2分</text>
+        <text x="70" y="47" font-size="11" fill="#5e6b63">public</text>
+        <text x="70" y="82" font-size="16">スマホでも読みやすい軽量タイムラインです。</text>
+        <rect x="70" y="101" width="470" height="120" rx="9" fill="#eef4f0"/>
+        <path d="m93 194 95-72 75 56 61-43 107 80H93z" fill="#9bcbb0"/>
+        <text x="70" y="251" font-size="12" fill="#5e6b63">返信 2 · Renote 1</text>
+        <text x="80" y="282" font-size="14" fill="#176b43">↩　　⇄　　☺　　☆</text>
+        <line x1="0" x2="590" y1="305" y2="305" stroke="#d6dfd9"/>
+      </g>
+      <g transform="translate(0 370)">
+        <circle cx="35" cy="34" r="21" fill="#176b43"/>
+        <text x="70" y="28" font-size="16" font-weight="700">Bob :party:</text>
+        <text x="168" y="28" font-size="13" fill="#5e6b63">@bob · 5分</text>
+        <text x="70" y="47" font-size="11" fill="#5e6b63">home</text>
+        <text x="70" y="82" font-size="16">SSRなのでJavaScriptなしでも閲覧できます。</text>
+        <rect x="70" y="104" width="70" height="25" rx="13" fill="#eef4f0" stroke="#d6dfd9"/>
+        <text x="84" y="122" font-size="13">🎉 4</text>
+        <text x="70" y="154" font-size="12" fill="#5e6b63">返信 0 · Renote 0</text>
+        <text x="80" y="188" font-size="14" fill="#176b43">↩　　⇄　　☺　　☆</text>
+      </g>
     </g>
-    <g transform="translate(55 345)">
-      <rect width="850" height="145" rx="7" fill="#f7faf8" stroke="#cbd5ce"/>
-      <circle cx="38" cy="37" r="22" fill="#176b43"/>
-      <text x="72" y="35" font-size="18" font-weight="700">Bob</text>
-      <text x="72" y="58" font-size="14" fill="#5c6861">@bob · 2026-07-24 14:58 · home</text>
-      <text x="28" y="100" font-size="18">JavaScriptなしでも本文と次ページを閲覧できます。</text>
-      <text x="28" y="128" font-size="14" fill="#5c6861">返信 0 · Renote 0</text>
-    </g>
-    <text x="55" y="530" fill="#176b43">次のページ</text>
   </g>
 </svg>

@@ -2,7 +2,7 @@ services:
   web:
     build:
       context: .
-    image: takusuki-lite:${IMAGE_TAG:-2026.7.0}
+    image: takusuki-lite:${IMAGE_TAG:-2026.7.1}
     restart: unless-stopped
     env_file: .env
     ports:

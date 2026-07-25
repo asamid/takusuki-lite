@@ -2,6 +2,26 @@
 
 すべての重要な変更をこのファイルへ記録します。
 
+## [2026.7.1] - 2026-07-25
+
+### Changed
+
+- 320px基準のスマートフォンファーストUIへ全面更新
+- スマートフォンは6項目のBottom Navigation、768px以上は固定Sidebarへ切替
+- Twitter(X)の情報階層を参考にした独自の高密度タイムラインUI
+- タイムライン、ノート、投稿フォーム、画像グリッド、操作領域を高密度化
+- ライト、ダーク、OS追従テーマをCSS Variablesで統一
+- 操作アイコンをキャッシュ可能な自前SVGスプライトへ集約
+- CSSの重複整理と320〜1920pxのレスポンシブ改善
+- PWA manifestをstandalone表示とSVGアイコンに対応
+
+### Performance
+
+- UIは引き続きSSRで描画し、追加クライアントフレームワークはなし
+- 画像、アバター、絵文字のlazy loadingと寸法指定を維持
+- クライアントJavaScriptはgzip 1KB未満、CSSはgzip 4KB未満
+- 本番LighthouseでPerformance 97、Accessibility / Best Practices / SEO 100
+
 ## [2026.7.0] - 2026-07-24
 
 初の正式版リリース。
@@ -30,3 +50,4 @@
 - package、Docker image、asset versionを`2026.7.0`へ統一した
 
 [2026.7.0]: https://github.com/asamid/takusuki-lite/releases/tag/v2026.7.0
+[2026.7.1]: https://github.com/asamid/takusuki-lite/compare/v2026.7.0...v2026.7.1

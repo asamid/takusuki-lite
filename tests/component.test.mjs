@@ -27,6 +27,10 @@ test('layout has landmarks, skip link and no inline script', () => {
   const html = layout({ title: 'test', body: '<h1>Test</h1>', settings: normal }).html;
   assert.match(html, /class="skip"/);
   assert.match(html, /<main id="main"/);
+  assert.match(html, /class="bottom-nav"/);
+  assert.match(html, /class="sidebar"/);
+  assert.match(html, /aria-label="モバイル主要ナビ"/);
+  assert.match(html, /\/assets\/icons\.svg\?v=2026\.7\.1#home/);
   assert.doesNotMatch(html, /<script(?! src)/);
 });
 
@@ -99,6 +103,15 @@ test('MFM x2, x3 and x4 render bounded zoom classes', () => {
   assert.equal(renderRichText('$[x3 large]', normal), '<span class="mfm-x3">large</span>');
   assert.equal(renderRichText('$[x4 largest]', normal), '<span class="mfm-x4">largest</span>');
   assert.equal(renderRichText('$[x2 nested $[font.serif text]]', normal), '<span class="mfm-x2">nested <span class="mfm-font-serif">text</span></span>');
+});
+
+test('note and compose use compact semantic mobile UI', () => {
+  const session = { csrf: 'safe', user: fixtures.normal.user };
+  const html = noteCard(noteModel(fixtures.normal), normal, session);
+  assert.match(html, /<article class="note"/);
+  assert.match(html, /class="note-author"/);
+  assert.match(html, /aria-label="ノート操作"/);
+  assert.match(html, /\/assets\/icons\.svg\?v=2026\.7\.1#reply/);
 });
 
 test('expanded MFM subset renders safely without client JavaScript', () => {

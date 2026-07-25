@@ -13,6 +13,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const assets = {
   '/assets/app.css': ['text/css; charset=utf-8', await readFile(`${root}/public/app.css`)],
   '/assets/settings.js': ['text/javascript; charset=utf-8', await readFile(`${root}/public/settings.js`)],
+  '/assets/icons.svg': ['image/svg+xml', await readFile(`${root}/public/icons.svg`)],
+  '/icon.svg': ['image/svg+xml', await readFile(`${root}/public/icon.svg`)],
   '/offline.html': ['text/html; charset=utf-8', await readFile(`${root}/public/offline.html`)],
 };
 const postWindow = new Map();
@@ -95,7 +97,7 @@ async function handle(request, response) {
   if (request.method === 'GET' && assets[url.pathname]) {
     const [type, content] = assets[url.pathname];
     response.setHeader('content-type', type);
-    response.setHeader('cache-control', 'public, max-age=86400, immutable');
+    response.setHeader('cache-control', 'public, max-age=31536000, immutable');
     response.end(response.__headRequest ? undefined : content);
     return;
   }
@@ -105,10 +107,13 @@ async function handle(request, response) {
     response.end(response.__headRequest ? undefined : JSON.stringify({
       name: config.appName,
       short_name: config.appName.slice(0, 12),
+      id: '/',
       start_url: '/',
-      display: 'browser',
+      scope: '/',
+      display: 'standalone',
       background_color: '#ffffff',
       theme_color: '#176b43',
+      icons: [{ src: `/icon.svg?v=${config.version}`, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
     }));
     return;
   }

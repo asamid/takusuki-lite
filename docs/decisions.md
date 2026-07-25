@@ -10,3 +10,6 @@
 - 2026-07-24: チャンネル所有者名はN+1取得せず、APIが返すuserIdだけを表示する。
 - 2026-07-24: MFMは公式rendererの全関数名を依存0のSSR scannerで認識する。低負荷を守るため連続animationと数式rendererは追加せず、動的効果は意味を保つ静的装飾へ落とす。CSS値はallowlist/range検証する。
 - 2026-07-24: 標準クライアントとのサイズ比較は、変動する画像を除き、公開URLを`--compressed`で取得したHTML・直接CSS・entry JSの転送量で記録する。標準側の遅延chunkを除く保守的な下限比較と明記する。
+- 2026-07-24: v2026.7.1のUIは320pxを基準にし、768px未満はBottom Navigation、以上はSidebarとする。画面判定はCSSだけで行い、SSRとJavaScriptなしの操作性を維持する。
+- 2026-07-24: アイコンは外部ライブラリを導入せず、同一originのSVG spriteへ集約する。各ノートへのpath重複、外部通信、icon fontを避けるため。
+- 2026-07-24: PWAはmanifestとstandalone表示だけを改善し、Service Workerは引き続き採用しない。認証済み応答の誤キャッシュを避けるため。

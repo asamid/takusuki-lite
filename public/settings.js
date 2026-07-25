@@ -1,8 +1,17 @@
 (() => {
   const form = document.querySelector('#settings-form');
   const allowed = ['mode','images','avatars','emoji','media','theme','font','spacing','limit'];
+  const saved = new URLSearchParams(localStorage.getItem('takusuki-lite-settings') || '');
+  const root = document.documentElement;
+  const theme = saved.get('theme');
+  if (['light','dark','auto'].includes(theme)) {
+    root.classList.remove('theme-light','theme-dark','theme-auto');
+    root.classList.add(`theme-${theme}`);
+  }
+  for (const link of document.querySelectorAll('.side-nav a,.bottom-nav a')) {
+    if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+  }
   if (form) {
-    const saved = new URLSearchParams(localStorage.getItem('takusuki-lite-settings') || '');
     for (const name of allowed) if (saved.has(name) && form.elements[name]) form.elements[name].value = saved.get(name);
     form.addEventListener('submit', () => {
       const data = new FormData(form);

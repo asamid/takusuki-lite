@@ -1,6 +1,6 @@
 {
   "name": "takusuki-lite",
-  "version": "2026.7.0",
+  "version": "2026.7.1",
   "description": "A dependency-free, SSR-first lightweight web client for Misskey.",
   "private": false,
   "type": "module",

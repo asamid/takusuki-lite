@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
-if [[ -f .env ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source .env
-  set +a
-fi
+dotenv_value() {
+  local value
+  value="$(sed -n "s/^${1}=//p" .env | tail -n 1 | tr -d '\r')"
+  value="${value#\"}"
+  value="${value%\"}"
+  printf '%s' "$value"
+}
+[[ -f .env ]] || { echo "ERROR: .env is required" >&2; exit 2; }
+public_base_url="$(dotenv_value PUBLIC_BASE_URL)"
+misskey_origin="$(dotenv_value MISSKEY_ORIGIN)"
+user_agent="$(dotenv_value USER_AGENT)"
 for cmd in docker curl getent df free; do command -v "$cmd" >/dev/null || { echo "ERROR: $cmd is required" >&2; exit 2; }; done
 echo "== Docker / Compose =="
 docker version --format 'Docker {{.Server.Version}}'
@@ -14,13 +19,13 @@ docker compose version
 docker compose ps
 echo "== Health / DNS / HTTPS =="
 ./scripts/healthcheck.sh || true
-public_host="$(node -e "console.log(new URL(process.env.PUBLIC_BASE_URL).hostname)")"
+public_host="$(node -e "console.log(new URL(process.argv[1]).hostname)" "$public_base_url")"
 getent ahosts "$public_host" | head -n 3 || true
-curl -fsSI --max-time 10 "${PUBLIC_BASE_URL}/" | head -n 12 || true
+curl -fsSI --max-time 10 "${public_base_url}/" | head -n 12 || true
 echo "== Misskey API =="
-curl -fsS --max-time 10 -H 'Content-Type: application/json' -H "User-Agent: ${USER_AGENT:-TakusukiLite/2026.7.0}" -d '{}' "${MISSKEY_ORIGIN}/api/meta" | head -c 160
+curl -fsS --max-time 10 -H 'Content-Type: application/json' -H "User-Agent: ${user_agent:-TakusukiLite/2026.7.1}" -d '{}' "${misskey_origin}/api/meta" | head -c 160
 echo
-curl -fsSI --max-time 10 "${MISSKEY_ORIGIN}/streaming" | head -n 5 || true
+curl -fsSI --max-time 10 "${misskey_origin}/streaming" | head -n 5 || true
 echo "== Resources =="
 df -h .
 free -h

@@ -28,7 +28,9 @@ globalThis.fetch = async (url, options = {}) => {
     createdBodies.push(body);
     return Response.json({ createdNote: { ...fixtures.normal, id: `created${createdBodies.length}abc` } });
   }
-  if (endpoint === 'notes/local-timeline' || endpoint === 'notes/global-timeline') return Response.json([fixtures.normal, fixtures.cw]);
+  if (endpoint === 'notes/local-timeline' && body.untilId === 'serverfail1') return Response.json({ error: { code: 'INTERNAL_ERROR' } }, { status: 500 });
+  if (endpoint === 'notes/local-timeline' || endpoint === 'notes/global-timeline' || endpoint === 'notes/timeline') return Response.json([fixtures.normal, fixtures.cw]);
+  if (endpoint === 'i/notifications') return Response.json([]);
   if (endpoint === 'notes/show') return body.noteId === 'missing123' ? Response.json({ error: { code: 'NO_SUCH_NOTE' } }, { status: 404 }) : Response.json(fixtures.normal);
   if (endpoint === 'notes/children') return Response.json([fixtures.reply]);
   if (endpoint === 'notes/search') {
@@ -101,11 +103,30 @@ test('404 and API error have non-500 friendly status', async () => {
   assert.equal(auth.status, 401);
 });
 
+test('upstream 500 renders a safe 502 page', async () => {
+  const response = await fetch(`${origin}/timeline/local?untilId=serverfail1`);
+  const html = await response.text();
+  assert.equal(response.status, 502);
+  assert.match(html, /一時的な問題/);
+  assert.doesNotMatch(html, /INTERNAL_ERROR|stack|server-only-test-token/);
+});
+
 test('security headers and health check are present', async () => {
   const response = await fetch(`${origin}/healthz`);
   assert.equal(response.status, 200);
   assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+});
+
+test('PWA manifest and SVG assets are cacheable and standalone', async () => {
+  const manifestResponse = await fetch(`${origin}/manifest.webmanifest`);
+  const manifest = await manifestResponse.json();
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.icons[0].src, '/icon.svg?v=2026.7.1');
+  const icons = await fetch(`${origin}/assets/icons.svg`);
+  assert.equal(icons.status, 200);
+  assert.match(icons.headers.get('content-type'), /image\/svg\+xml/);
+  assert.match(icons.headers.get('cache-control'), /immutable/);
 });
 
 test('authenticated compose posts through BFF with CSRF and duplicate protection', async () => {
@@ -170,4 +191,22 @@ test('write endpoints reject anonymous and CSRF failures', async () => {
     method: 'POST', headers: { cookie, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ csrf: 'bad', submissionId: crypto.randomUUID(), text: 'x' }), redirect: 'manual',
   });
   assert.equal(invalid.status, 403);
+});
+
+test('authenticated home, notifications and logout flow work', async () => {
+  const cookie = await authenticated();
+  const home = await nativeFetch(`${origin}/timeline/home`, { headers: { cookie } });
+  assert.equal(home.status, 200);
+  const notifications = await nativeFetch(`${origin}/notifications`, { headers: { cookie } });
+  assert.equal(notifications.status, 200);
+  const compose = await nativeFetch(`${origin}/compose`, { headers: { cookie } });
+  const csrf = hidden(await compose.text(), 'csrf');
+  const logout = await nativeFetch(`${origin}/logout`, {
+    method: 'POST',
+    headers: { cookie, 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ csrf }),
+    redirect: 'manual',
+  });
+  assert.equal(logout.status, 303);
+  assert.match(logout.headers.get('set-cookie'), /Max-Age=0/);
 });
