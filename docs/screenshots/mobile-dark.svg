@@ -3,7 +3,7 @@
   <desc id="desc">ダークモードのモバイルタイムラインとBottom Navigation</desc>
   <rect width="390" height="760" fill="#101512"/>
   <g font-family="system-ui,sans-serif" fill="#edf3ee">
-    <circle cx="24" cy="28" r="16" fill="#72d5a2"/><text x="19" y="34" fill="#101512" font-weight="700">T</text>
+    <circle cx="24" cy="28" r="16" fill="#fff"/><text x="17" y="34" fill="#101512" font-size="13" font-weight="700">卓</text>
     <text x="50" y="34" font-size="16" font-weight="700">Takusuki Lite</text>
     <line y1="56" x2="390" y2="56" stroke="#344039"/>
     <text x="14" y="90" font-size="20" font-weight="700">ローカルタイムライン</text>
@@ -28,14 +28,16 @@
       <rect x="64" y="100" width="66" height="25" rx="13" fill="#202a23" stroke="#344039"/>
       <text x="78" y="118" font-size="13">🎉 4</text>
     </g>
-    <rect y="690" width="390" height="70" fill="#101512" stroke="#344039"/>
+    <rect y="648" width="390" height="112" fill="#101512" stroke="#344039"/>
     <g font-size="10" text-anchor="middle" fill="#aab8ae">
-      <text x="33" y="720">⌂</text><text x="33" y="742">ホーム</text>
-      <text x="98" y="720" fill="#72d5a2">◎</text><text x="98" y="742" fill="#72d5a2">ローカル</text>
-      <text x="163" y="720">◉</text><text x="163" y="742">グローバル</text>
-      <text x="228" y="720">♢</text><text x="228" y="742">通知</text>
-      <text x="293" y="720">⌕</text><text x="293" y="742">検索</text>
-      <text x="358" y="720">♙</text><text x="358" y="742">プロフィール</text>
+      <text x="49" y="670">⌂</text><text x="49" y="686">ホーム</text>
+      <text x="146" y="670" fill="#72d5a2">◎</text><text x="146" y="686" fill="#72d5a2">ローカル</text>
+      <text x="244" y="670">♧</text><text x="244" y="686">ソーシャル</text>
+      <text x="341" y="670" fill="#72d5a2">✎</text><text x="341" y="686" fill="#72d5a2">投稿</text>
+      <text x="49" y="720">▣</text><text x="49" y="742">チャンネル</text>
+      <text x="146" y="720">♢</text><text x="146" y="742">通知</text>
+      <text x="244" y="720">⌕</text><text x="244" y="742">検索</text>
+      <text x="341" y="720">♙</text><text x="341" y="742">プロフィール</text>
     </g>
   </g>
 </svg>

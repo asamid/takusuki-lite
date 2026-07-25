@@ -13,3 +13,6 @@
 - 2026-07-24: v2026.7.1のUIは320pxを基準にし、768px未満はBottom Navigation、以上はSidebarとする。画面判定はCSSだけで行い、SSRとJavaScriptなしの操作性を維持する。
 - 2026-07-24: アイコンは外部ライブラリを導入せず、同一originのSVG spriteへ集約する。各ノートへのpath重複、外部通信、icon fontを避けるため。
 - 2026-07-24: PWAはmanifestとstandalone表示だけを改善し、Service Workerは引き続き採用しない。認証済み応答の誤キャッシュを避けるため。
+- 2026-07-25: 8項目のモバイルナビは横スクロールや極小文字を避け、4列×2段を採用する。各行56pxで44px以上の操作領域と判読可能なラベルを維持し、Safe Area分は下端へ加算する。
+- 2026-07-25: 「ソーシャル」はtakusuki.comで実測した認証必須`notes/hybrid-timeline`を使用する。公開GTLの通常導線とallowlistは削除し、旧閲覧URLだけを302で移行する。
+- 2026-07-25: 指定ロゴは実行時hotlinkせず、取得元のRGBA PNGを192pxへ縮小して同一originからimmutable配信する。PWAアイコンは既存の汎用SVGを維持し、第三者ロゴの用途を拡大しない。

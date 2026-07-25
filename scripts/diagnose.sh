@@ -23,7 +23,7 @@ public_host="$(node -e "console.log(new URL(process.argv[1]).hostname)" "$public
 getent ahosts "$public_host" | head -n 3 || true
 curl -fsSI --max-time 10 "${public_base_url}/" | head -n 12 || true
 echo "== Misskey API =="
-curl -fsS --max-time 10 -H 'Content-Type: application/json' -H "User-Agent: ${user_agent:-TakusukiLite/2026.7.1}" -d '{}' "${misskey_origin}/api/meta" | head -c 160
+curl -fsS --max-time 10 -H 'Content-Type: application/json' -H "User-Agent: ${user_agent:-TakusukiLite/2026.7.2}" -d '{}' "${misskey_origin}/api/meta" | head -c 160
 echo
 node -e "
 const url = new URL(process.argv[1]);

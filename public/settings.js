@@ -9,7 +9,7 @@
     root.classList.add(`theme-${theme}`);
   }
   for (const link of document.querySelectorAll('.side-nav a,.bottom-nav a')) {
-    if (link.pathname === location.pathname) link.setAttribute('aria-current', 'page');
+    if (link.pathname === location.pathname || (link.pathname === '/channels' && location.pathname.startsWith('/channels/'))) link.setAttribute('aria-current', 'page');
   }
   if (form) {
     for (const name of allowed) if (saved.has(name) && form.elements[name]) form.elements[name].value = saved.get(name);

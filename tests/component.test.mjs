@@ -30,7 +30,14 @@ test('layout has landmarks, skip link and no inline script', () => {
   assert.match(html, /class="bottom-nav"/);
   assert.match(html, /class="sidebar"/);
   assert.match(html, /aria-label="モバイル主要ナビ"/);
-  assert.match(html, /\/assets\/icons\.svg\?v=2026\.7\.1#home/);
+  assert.match(html, /\/assets\/icons\.svg\?v=2026\.7\.2#home/);
+  assert.match(html, /src="\/assets\/takusuki-logo\.png\?v=2026\.7\.2" width="32" height="32" alt="Takusuki Lite"/);
+  assert.match(html, /rel="icon"[^>]+\/icons\/favicon-32\.png\?v=2026\.7\.2/);
+  assert.match(html, /rel="apple-touch-icon"[^>]+\/icons\/apple-touch-icon-180\.png\?v=2026\.7\.2/);
+  assert.match(html, /href="\/timeline\/social"[^>]*aria-label="ソーシャル"/);
+  assert.match(html, /href="\/compose" aria-label="投稿する"/);
+  assert.match(html, /href="\/channels" aria-label="チャンネル一覧"/);
+  assert.doesNotMatch(html, /timeline\/global|>グローバル</);
   assert.doesNotMatch(html, /<script(?! src)/);
 });
 
@@ -111,7 +118,7 @@ test('note and compose use compact semantic mobile UI', () => {
   assert.match(html, /<article class="note"/);
   assert.match(html, /class="note-author"/);
   assert.match(html, /aria-label="ノート操作"/);
-  assert.match(html, /\/assets\/icons\.svg\?v=2026\.7\.1#reply/);
+  assert.match(html, /\/assets\/icons\.svg\?v=2026\.7\.2#reply/);
 });
 
 test('expanded MFM subset renders safely without client JavaScript', () => {

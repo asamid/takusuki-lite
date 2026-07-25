@@ -29,7 +29,7 @@ globalThis.fetch = async (url, options = {}) => {
     return Response.json({ createdNote: { ...fixtures.normal, id: `created${createdBodies.length}abc` } });
   }
   if (endpoint === 'notes/local-timeline' && body.untilId === 'serverfail1') return Response.json({ error: { code: 'INTERNAL_ERROR' } }, { status: 500 });
-  if (endpoint === 'notes/local-timeline' || endpoint === 'notes/global-timeline' || endpoint === 'notes/timeline') return Response.json([fixtures.normal, fixtures.cw]);
+  if (endpoint === 'notes/local-timeline' || endpoint === 'notes/hybrid-timeline' || endpoint === 'notes/timeline') return Response.json([fixtures.normal, fixtures.cw]);
   if (endpoint === 'i/notifications') return Response.json([]);
   if (endpoint === 'notes/show') return body.noteId === 'missing123' ? Response.json({ error: { code: 'NO_SUCH_NOTE' } }, { status: 404 }) : Response.json(fixtures.normal);
   if (endpoint === 'notes/children') return Response.json([fixtures.reply]);
@@ -103,6 +103,20 @@ test('404 and API error have non-500 friendly status', async () => {
   assert.equal(auth.status, 401);
 });
 
+test('global and hybrid timeline URLs migrate to authenticated social timeline', async () => {
+  for (const path of ['/timeline/global', '/timeline/hybrid']) {
+    const response = await fetch(`${origin}${path}`, { redirect: 'manual' });
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get('location'), '/timeline/social');
+  }
+  const anonymous = await fetch(`${origin}/timeline/social`);
+  assert.equal(anonymous.status, 401);
+  const cookie = await authenticated();
+  const social = await nativeFetch(`${origin}/timeline/social`, { headers: { cookie } });
+  assert.equal(social.status, 200);
+  assert.match(await social.text(), /social タイムライン/);
+});
+
 test('upstream 500 renders a safe 502 page', async () => {
   const response = await fetch(`${origin}/timeline/local?untilId=serverfail1`);
   const html = await response.text();
@@ -122,11 +136,25 @@ test('PWA manifest and SVG assets are cacheable and standalone', async () => {
   const manifestResponse = await fetch(`${origin}/manifest.webmanifest`);
   const manifest = await manifestResponse.json();
   assert.equal(manifest.display, 'standalone');
-  assert.equal(manifest.icons[0].src, '/icon.svg?v=2026.7.1');
+  assert.deepEqual(manifest.icons.map((item) => [item.src, item.sizes, item.purpose]), [
+    ['/icons/icon-192.png?v=2026.7.2', '192x192', 'any'],
+    ['/icons/icon-512.png?v=2026.7.2', '512x512', 'any'],
+    ['/icons/icon-maskable-512.png?v=2026.7.2', '512x512', 'maskable'],
+  ]);
   const icons = await fetch(`${origin}/assets/icons.svg`);
   assert.equal(icons.status, 200);
   assert.match(icons.headers.get('content-type'), /image\/svg\+xml/);
   assert.match(icons.headers.get('cache-control'), /immutable/);
+  for (const path of ['/icons/favicon-32.png', '/icons/apple-touch-icon-180.png', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png']) {
+    const response = await fetch(`${origin}${path}`);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'image/png');
+    assert.match(response.headers.get('cache-control'), /immutable/);
+  }
+  const logo = await fetch(`${origin}/assets/takusuki-logo.png`);
+  assert.equal(logo.status, 200);
+  assert.equal(logo.headers.get('content-type'), 'image/png');
+  assert.match(logo.headers.get('cache-control'), /immutable/);
 });
 
 test('authenticated compose posts through BFF with CSRF and duplicate protection', async () => {

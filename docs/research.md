@@ -41,6 +41,12 @@ monorepoで、バックエンドは `packages/backend`、フロントエンド�
 
 `meta.policies`: `ltlAvailable=true`, `gtlAvailable=true`, `canSearchNotes=true`, `canSearchUsers=true`, `canPublicNote=true`。`meta.features`: `localTimeline=true`, `globalTimeline=true`, `miauth=true`。したがってLTL/GTLを表示し、HTL/ホームはログイン後だけ表示する。旧称ソーシャル相当は現行APIでは `notes/hybrid-timeline` で、未認証公開APIではない。
 
+### v2026.7.2再確認（2026-07-25）
+
+`POST https://takusuki.com/api/meta`を再確認し、Misskey `2026.6.0`、`features.miauth=true`、`policies.ltlAvailable=true`を確認した。`POST /api/notes/hybrid-timeline`へ`{"limit":1,"withRenotes":true}`を認証なしで1回だけ送信し、HTTP 401、`CREDENTIAL_REQUIRED`を確認した。v2026.7.2の「ソーシャル」はこのendpointへサーバー側BFFからセッショントークン付きでアクセスし、公開共有cacheを使わない。GTLはサーバー側で利用可能だが、製品要件により通常UIとBFF allowlistから除外した。
+
+指定ロゴ`https://083.takusuki.com/house/shell02/794b1f32-2791-4263-abda-1adb4b2aa7e4.png`は同日にHTTP 200、`image/png`、34,757 bytes、993×994、8-bit RGBA、非interlaceとして確認した。実行時hotlinkはせず、開発時に192×192 RGBA PNGへ縮小した`public/assets/takusuki-logo.png`を配信する。
+
 OAuth実装自体は2026.6.0本体にあり、PKCE S256必須（`OAuth2ProviderService.ts`）。しかし対象ホストのRFC 8414メタデータを404と実測したため「利用可能」と断定せず、確認済みMiAuthを採用した。MiAuth sessionはUUIDを毎回生成し、checkは一度しかtokenを返さない（`fetched`更新）。
 
 ## データ構造

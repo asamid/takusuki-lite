@@ -14,7 +14,12 @@ const assets = {
   '/assets/app.css': ['text/css; charset=utf-8', await readFile(`${root}/public/app.css`)],
   '/assets/settings.js': ['text/javascript; charset=utf-8', await readFile(`${root}/public/settings.js`)],
   '/assets/icons.svg': ['image/svg+xml', await readFile(`${root}/public/icons.svg`)],
-  '/icon.svg': ['image/svg+xml', await readFile(`${root}/public/icon.svg`)],
+  '/assets/takusuki-logo.png': ['image/png', await readFile(`${root}/public/assets/takusuki-logo.png`)],
+  '/icons/favicon-32.png': ['image/png', await readFile(`${root}/public/icons/favicon-32.png`)],
+  '/icons/apple-touch-icon-180.png': ['image/png', await readFile(`${root}/public/icons/apple-touch-icon-180.png`)],
+  '/icons/icon-192.png': ['image/png', await readFile(`${root}/public/icons/icon-192.png`)],
+  '/icons/icon-512.png': ['image/png', await readFile(`${root}/public/icons/icon-512.png`)],
+  '/icons/icon-maskable-512.png': ['image/png', await readFile(`${root}/public/icons/icon-maskable-512.png`)],
   '/offline.html': ['text/html; charset=utf-8', await readFile(`${root}/public/offline.html`)],
 };
 const postWindow = new Map();
@@ -69,10 +74,10 @@ function rateLimitWrite(request) {
 }
 
 async function timeline(type, url, settings, session) {
-  const endpoints = { local: 'notes/local-timeline', global: 'notes/global-timeline', social: 'notes/hybrid-timeline', hybrid: 'notes/hybrid-timeline', home: 'notes/timeline' };
+  const endpoints = { local: 'notes/local-timeline', social: 'notes/hybrid-timeline', home: 'notes/timeline' };
   const endpoint = endpoints[type];
   if (!endpoint) throw new MisskeyError('Not found', 404);
-  if ((type === 'social' || type === 'hybrid' || type === 'home') && !session?.token) throw new MisskeyError('Login required', 401);
+  if ((type === 'social' || type === 'home') && !session?.token) throw new MisskeyError('Login required', 401);
   const params = { limit: settings.limit, withRenotes: true };
   const untilId = url.searchParams.get('untilId');
   if (untilId && validateId(untilId)) params.untilId = untilId;
@@ -113,7 +118,11 @@ async function handle(request, response) {
       display: 'standalone',
       background_color: '#ffffff',
       theme_color: '#176b43',
-      icons: [{ src: `/icon.svg?v=${config.version}`, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
+      icons: [
+        { src: `/icons/icon-192.png?v=${config.version}`, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: `/icons/icon-512.png?v=${config.version}`, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: `/icons/icon-maskable-512.png?v=${config.version}`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      ],
     }));
     return;
   }
@@ -125,12 +134,16 @@ async function handle(request, response) {
   }
   if (request.method === 'GET' && url.pathname === '/') {
     const meta = await api('meta', {}, null, { cache: true });
-    const links = [`<a href="/timeline/local">ローカルタイムライン</a>`, `<a href="/timeline/global">グローバルタイムライン</a>`];
-    if (session) links.push('<a href="/timeline/home">ホームタイムライン</a>');
+    const links = [`<a href="/timeline/local">ローカルタイムライン</a>`];
+    if (session) links.push('<a href="/timeline/home">ホームタイムライン</a>', '<a href="/timeline/social">ソーシャルタイムライン</a>');
     send(response, layout({ title: 'トップ', settings, session, description: meta.description, body: `<h1>${escapeHtml(config.appName)}</h1><p>Misskey「<a href="${escapeHtml(meta.uri)}">${escapeHtml(meta.name)}</a>」の非公式軽量クライアントです。</p><dl><dt>バージョン</dt><dd>${escapeHtml(meta.version)}</dd><dt>最大ノート長</dt><dd>${Number(meta.maxNoteTextLength)}文字</dd></dl><nav class="cards">${links.join(' ')}</nav>` }));
     return;
   }
-  const timelineMatch = url.pathname.match(/^\/timeline\/(local|global|social|hybrid|home)$/);
+  if (request.method === 'GET' && (url.pathname === '/timeline/global' || url.pathname === '/timeline/hybrid')) {
+    redirect(response, '/timeline/social', 302);
+    return;
+  }
+  const timelineMatch = url.pathname.match(/^\/timeline\/(local|social|home)$/);
   if (request.method === 'GET' && timelineMatch) {
     send(response, layout({ title: 'タイムライン', settings, session, body: await timeline(timelineMatch[1], url, settings, session) }));
     return;

@@ -13,8 +13,8 @@ const publicCache = new Map();
 const inFlight = new Map();
 
 const allowedEndpoints = new Set([
-  'meta', 'emojis', 'notes/local-timeline', 'notes/global-timeline',
-  'notes/hybrid-timeline', 'notes/timeline', 'notes/mentions', 'notes/show',
+  'meta', 'emojis', 'notes/local-timeline', 'notes/hybrid-timeline',
+  'notes/timeline', 'notes/mentions', 'notes/show',
   'notes/children', 'notes/search', 'users/show', 'users/notes', 'users/search',
   'i', 'i/favorites', 'i/notifications', 'notes/create', 'notes/delete',
   'notes/reactions/create', 'notes/reactions/delete', 'notes/favorites/create',

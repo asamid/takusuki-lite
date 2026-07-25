@@ -1,5 +1,35 @@
 # パフォーマンス
 
+## v2026.7.2
+
+2026-07-25、production buildと一時Docker container（Node直結）で実測。
+
+| 指標 | v2026.7.1 | v2026.7.2 | 差分 |
+|---|---:|---:|---:|
+| CSS raw | 11,444 bytes | 11,675 bytes | +231 bytes |
+| CSS gzip | 3,305 bytes | 3,364 bytes | +59 bytes |
+| JavaScript raw | 1,595 bytes | 1,676 bytes | +81 bytes |
+| JavaScript gzip | 707 bytes | 739 bytes | +32 bytes |
+| モバイルLTL HTML（画像off、browser DOM） | 21,081 bytes | 22,349 bytes | +1,268 bytes |
+| DOM node（画像off、15 notes） | 372 | 388 | +16 |
+| Bottom Navigation | 6項目 | 8項目 | +2 |
+
+HTML/DOM比較は公開v2026.7.1とローカルv2026.7.2を同じ390px、`images=off`で取得した。投稿内容は取得時点で変動するため、HTML差にはノート本文の差も含む。DOM増加16 nodeは、Bottom Navigation 2項目×SVG/use/label/linkと、header logoへの置換が中心。
+
+指定ロゴは993×994 RGBA PNG、34,757 bytesから、192×192 RGBA PNG、10,020 bytesへ最適化（24,737 bytes、71.2%削減）。同一originから1年immutable cacheで配信し、実行時hotlinkは行わない。
+
+Lighthouse 12.8.2、Chromium 140相当、mobile simulation、一時Dockerの`/timeline/local`:
+
+| Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| **100** | **100** | **100** | **100** | 1.44秒 | 1.44秒 | 0ms | 0 |
+
+v2026.7.1の本番Cloudflare経由Performance 97/LCP 2.0秒と、v2026.7.2のNode直結値は経路が異なるため単純比較しない。CSS gzip 5KB未満、JS gzip 1KB未満、runtime依存0、hydrationなしは維持した。
+
+PWA用PNGはfavicon 1,229 bytes、Apple Touch 5,860 bytes、192px 6,388 bytes、512px 21,352 bytes、maskable 14,034 bytes。manifest/HTMLからバージョン付きURLで参照し、1年immutable cacheを利用する。
+
+320 / 375 / 390 / 430 / 768 / 1024 / 1920pxをChromiumで検証し、全幅で横overflowなし、15 notes表示、Console error 0。最小操作領域はモバイル56px、desktop 48px。Safe AreaはBottom Navigationの下paddingへ加算する。
+
 2026-07-25のv2026.7.1 production assets測定:
 
 - 初期client JS: 1,595 bytes raw / 707 bytes gzip（目標50 KiB以下）

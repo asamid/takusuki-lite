@@ -6,8 +6,7 @@
 |---|---|---|---|---|---|---|
 | インスタンス | `meta` | 不要 | 入力なし; name/version/policies/features | 共有20秒; 障害画面 | `meta.ts` | 200 |
 | LTL | `notes/local-timeline` | 不要 | limit/untilId; Note | untilId; 共有20秒; LTL_DISABLED非500 | `notes/local-timeline.ts` | 200 |
-| GTL | `notes/global-timeline` | 不要 | limit/untilId; Note | untilId; 共有20秒; GTL_DISABLED非500 | `notes/global-timeline.ts` | 200 |
-| HTL | `notes/hybrid-timeline` | 必須/read:account | limit/untilId | untilId; private; 401 | `notes/hybrid-timeline.ts` | 認証なし401 |
+| ソーシャル | `notes/hybrid-timeline` | 必須/read:account | limit/withRenotes/untilId; Note | untilId; 共有cacheなし; 未認証401案内 | `notes/hybrid-timeline.ts` | 2026-07-25実測: 認証なし401 `CREDENTIAL_REQUIRED` |
 | Home | `notes/timeline` | 必須/read:account | limit/untilId | untilId; private | `notes/timeline.ts` | コード確認 |
 | ノート詳細 | `notes/show` | 公開は不要 | noteId; Note | 非page; 短期共有 | `notes/show.ts` | コード確認 |
 | 返信 | `notes/children` | 公開は不要 | noteId/limit/untilId | untilId; 短期共有 | `notes/children.ts` | コード確認 |

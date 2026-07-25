@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import net from 'node:net';
 
-const VERSION = '2026.7.1';
+const VERSION = '2026.7.2';
 
 const int = (name, fallback, min, max) => {
   const value = Number.parseInt(process.env[name] ?? '', 10);

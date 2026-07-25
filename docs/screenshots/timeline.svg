@@ -1,16 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
-  <title id="title">Takusuki Lite v2026.7.1 timeline</title>
+  <title id="title">Takusuki Lite v2026.7.2 timeline</title>
   <desc id="desc">左サイドバーと高密度なタイムラインを備えた緑色の軽量UI</desc>
   <rect width="960" height="600" fill="#fff"/>
   <g font-family="system-ui,sans-serif" fill="#17211b">
     <g transform="translate(80 0)">
       <line x1="210" x2="210" y2="600" stroke="#d6dfd9"/>
-      <circle cx="30" cy="38" r="18" fill="#176b43"/><text x="24" y="45" fill="#fff" font-size="19" font-weight="700">T</text>
+      <circle cx="30" cy="38" r="18" fill="#fff" stroke="#176b43"/><text x="21" y="45" fill="#17211b" font-size="18" font-weight="700">卓</text>
       <text x="58" y="45" font-size="20" font-weight="700">Takusuki Lite</text>
       <g font-size="16">
         <text x="22" y="100">⌂　ホーム</text><text x="22" y="150">◎　ローカル</text>
-        <text x="22" y="200">◉　グローバル</text><text x="22" y="250">♢　通知</text>
-        <text x="22" y="300">⌕　検索</text><text x="22" y="350">♙　プロフィール</text>
+        <text x="22" y="200">♧　ソーシャル</text><text x="22" y="250">✎　投稿</text>
+        <text x="22" y="300">▣　チャンネル</text><text x="22" y="350">♢　通知</text>
+        <text x="22" y="400">⌕　検索</text><text x="22" y="450">♙　プロフィール</text>
       </g>
     </g>
     <g transform="translate(290)">

@@ -2,6 +2,42 @@
 
 すべての重要な変更をこのファイルへ記録します。
 
+## [2026.7.2] - 2026-07-25
+
+### Added
+
+- モバイルBottom Navigationへ投稿・チャンネルボタンを追加
+- Desktop Sidebarへ投稿・チャンネル導線を追加
+- 新しい卓すきーロゴと、通常・Apple Touch・maskable用PWAアイコンを追加
+
+### Changed
+
+- ヘッダーの文字アイコンを、指定元画像から最適化したローカル配信ロゴへ変更
+- モバイルBottom Navigationを4列×2段にし、投稿とチャンネルを常設
+- Desktop Sidebarにも投稿、チャンネル、ソーシャルを追加
+- グローバルタイムラインの通常導線を、認証必須のソーシャルタイムラインへ変更
+- 旧`/timeline/global`と`/timeline/hybrid`を`/timeline/social`へ302移行
+- PWA manifest、favicon、Apple Touch Iconを新ロゴへ変更
+- 320px幅、Safe Area、44px以上の操作領域を維持
+
+### Performance
+
+- SSR/BFF、runtime依存0、SVG sprite、無限スクロールなしを維持
+- ロゴは993×994 / 34,757 bytesから192×192 / 10,020 bytesへ最適化
+- クライアントJavaScript gzip約1KB、CSS gzip 5KB未満を維持
+
+### Maintenance
+
+- 稼働中・ロールバック用imageと全volumeを保護し、旧開発image 2件と24時間超のbuild cacheだけを整理
+- CSP、CSRF、MiAuth、HttpOnly Cookie、BFF構成を維持
+- 320〜1920pxのレスポンシブ検証とLighthouse測定を実施
+
+### Known limitations
+
+- iOSの既存ホーム画面アイコンはSafari cacheのため即時更新されない場合がある
+- 実機iOS Safari/Android Chromeは未検証で、Chromiumによる実機相当幅検証
+- ソーシャルタイムラインはMisskey仕様によりログイン必須
+
 ## [2026.7.1] - 2026-07-25
 
 ### Changed
@@ -51,3 +87,4 @@
 
 [2026.7.0]: https://github.com/asamid/takusuki-lite/releases/tag/v2026.7.0
 [2026.7.1]: https://github.com/asamid/takusuki-lite/compare/v2026.7.0...v2026.7.1
+[2026.7.2]: https://github.com/asamid/takusuki-lite/compare/v2026.7.1...v2026.7.2

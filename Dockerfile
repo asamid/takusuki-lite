@@ -8,7 +8,7 @@ COPY scripts/build.mjs ./scripts/build.mjs
 RUN node scripts/build.mjs
 
 FROM node:22-alpine AS runtime
-ARG VERSION=2026.7.1
+ARG VERSION=2026.7.2
 LABEL org.opencontainers.image.title="Takusuki Lite" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.source="https://github.com/asamid/takusuki-lite" \
