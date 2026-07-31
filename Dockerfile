@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json ./
 COPY src ./src
@@ -7,7 +7,7 @@ COPY public ./public
 COPY scripts/build.mjs ./scripts/build.mjs
 RUN node scripts/build.mjs
 
-FROM node:22-alpine AS runtime
+FROM node:25-alpine AS runtime
 ARG VERSION=2026.7.2
 LABEL org.opencontainers.image.title="Takusuki Lite" \
       org.opencontainers.image.version="${VERSION}" \
